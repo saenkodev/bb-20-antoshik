@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блядская беготня · Running</title>
+  <link rel="stylesheet" href="challenge.css">
+  <script defer src="challenge-2026-11.js"></script>
+  <script defer src="analytics.js"></script>
+  <script defer src="challenge.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="back-link" href="#page-title">Running</a>
+      <a id="journal-link" href="#journal" hidden>Все пробежки <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p>1–22 ноября 2026</p>
+          <h1 id="page-title">Блядская <span>беготня</span></h1>
+        </div>
+        <div class="streak" id="streak" hidden>
+          <span class="streak-label">Дни с пробежкой</span>
+          <p><strong id="streak-value"></strong><span> / 22</span></p>
+          <div class="streak-track" id="streak-track" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <p class="empty-state" id="empty-state">Данные челленджа временно недоступны.</p>
+      <div id="challenge" hidden>
+        <dl class="totals" id="totals" aria-label="Итоги челленджа"></dl>
+
+        <div class="timeline">
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <header class="panel-heading">
+              <h2 id="chart-title">Дистанция по дням</h2>
+              <p>Выбери день, чтобы посмотреть пробежку.</p>
+            </header>
+            <div class="chart-scroll" id="chart-scroll"><div class="chart" id="chart"></div></div>
+          </section>
+
+          <section class="panel day-panel" id="selected-day" aria-label="Пробежка выбранного дня" aria-live="polite">
+            <p class="day-date" id="day-date"></p>
+            <h2 id="day-title"></h2>
+            <dl class="day-metrics" id="day-metrics"></dl>
+            <button type="button" class="video-button" id="open-video" aria-haspopup="dialog">
+              <span class="play-icon" aria-hidden="true"></span> Видеоотчёт
+            </button>
+          </section>
+        </div>
+
+        <div class="analysis">
+          <section class="panel" aria-labelledby="blocks-title">
+            <header class="panel-heading">
+              <h2 id="blocks-title">Как набрались километры</h2>
+              <p>Три отрезка по семь дней и финальная пробежка.</p>
+            </header>
+            <ul class="blocks" id="blocks"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="highlights-title">
+            <header class="panel-heading"><h2 id="highlights-title">Ключевые пробежки</h2></header>
+            <ul class="highlights" id="highlights"></ul>
+          </section>
+        </div>
+
+        <section class="panel gallery-panel" id="journal" aria-labelledby="gallery-title">
+          <header class="panel-heading">
+            <h2 id="gallery-title">Пробежки</h2>
+            <p>Выбери карточку, чтобы открыть видеоотчёт.</p>
+          </header>
+          <div class="run-gallery" id="run-gallery"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer><span>Данные Garmin Connect</span><a href="#page-title">Наверх <span aria-hidden="true">↑</span></a></footer>
+  </div>
+
+  <dialog class="video-dialog" id="video-dialog" closedby="any" aria-labelledby="video-title" aria-describedby="video-date">
+    <header class="video-heading">
+      <p class="day-date" id="video-date"></p>
+      <h2 id="video-title">Видеоотчёт</h2>
+    </header>
+    <form method="dialog" class="video-dismiss">
+      <button type="submit" class="video-close" aria-label="Закрыть видеоотчёт" autofocus><span aria-hidden="true">×</span></button>
+    </form>
+    <p class="video-message" id="video-status" role="status" hidden></p>
+    <video id="report-player" controls playsinline preload="metadata" hidden></video>
+    <div id="video-help" hidden><span id="video-file" hidden></span></div>
+  </dialog>
+</body>
+</html>
